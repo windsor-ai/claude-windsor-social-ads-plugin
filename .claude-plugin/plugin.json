@@ -1,0 +1,42 @@
+{
+  "name": "windsor-social-ads",
+  "displayName": "Windsor.ai for Social Ads",
+  "version": "0.1.0",
+  "description": "Create, change and report on paid social campaigns in Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads from Claude through Windsor.ai. Create Meta Ads campaigns, ad sets, ads, lead forms and website, lookalike and customer list audiences, TikTok Ads campaigns, ad groups and ads, and LinkedIn Ads company list audiences and ads from existing posts. Set budgets, bids and targeting, and pause or enable campaigns, ad sets and ads. Report on spend, reach, frequency, clicks, CTR, CPM, conversions, CPA and ROAS by campaign, ad set and ad, check budget pacing, compare platforms and find spend that is not converting.",
+  "author": {
+    "name": "Windsor.ai",
+    "email": "support@windsor.ai",
+    "url": "https://windsor.ai"
+  },
+  "repository": "https://github.com/windsor-ai/claude-windsor-social-ads-plugin",
+  "homepage": "https://windsor.ai",
+  "documentationUrl": "https://github.com/windsor-ai/claude-windsor-social-ads-plugin#readme",
+  "supportUrl": "https://windsor.ai/contact-us/",
+  "privacyPolicyUrl": "https://windsor.ai/privacy-statement/",
+  "termsOfServiceUrl": "https://windsor.ai/terms-of-service/",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "ads",
+    "advertising",
+    "paid-social",
+    "social-ads",
+    "performance-marketing",
+    "meta-ads",
+    "facebook-ads",
+    "instagram-ads",
+    "tiktok-ads",
+    "linkedin-ads",
+    "pinterest-ads",
+    "snapchat-ads",
+    "lead-ads",
+    "lookalike-audiences",
+    "custom-audiences",
+    "conversions-api",
+    "budget-pacing",
+    "roas",
+    "cpa",
+    "agency",
+    "mcp"
+  ],
+  "license": "MIT"
+}

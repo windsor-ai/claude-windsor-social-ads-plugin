@@ -1,0 +1,7 @@
+{
+  "windsor-social-ads": {
+    "type": "http",
+    "url": "https://mcp.windsor.ai/social_ads/",
+    "description": "Windsor.ai for Social Ads: Meta Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads data and write actions"
+  }
+}
