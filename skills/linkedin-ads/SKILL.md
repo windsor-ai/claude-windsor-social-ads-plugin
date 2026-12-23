@@ -5,7 +5,7 @@ description: Analyze and manage LinkedIn Ads through Windsor.ai. Use when the us
 
 # LinkedIn Ads via Windsor.ai
 
-Windsor.ai exposes live LinkedIn Ads data (read) and campaign-management actions
+Windsor.ai exposes LinkedIn Ads data (read) and campaign-management actions
 (write) through MCP tools. The connector id is `linkedin`. Pass `linkedin` as the connector on every tool call; the Windsor.ai server
 serves several ad platforms, so it is never implied.
 
@@ -62,11 +62,16 @@ below as guidance:
   have a schedule end date.
 - **`set_campaign_group_budget`** — params: `campaign_group_id`, `amount`
   (total budget only; the campaign group must have a schedule end date).
-- Newer actions such as `rename_campaign`, `set_campaign_schedule`,
-  `set_campaign_targeting`, and `create_creative` are also listed today.
+- Newer actions such as `create_campaign_group`, `create_campaign`,
+  `rename_campaign`, `set_campaign_schedule`, `set_campaign_targeting`, and
+  `create_creative` are also listed today. `create_campaign_group` and
+  `create_campaign` create drafts by default; ACTIVE starts spend and can come
+  back as a preview to approve.
   `set_campaign_targeting` replaces the campaign's entire audience, requires
   `interfaceLocales`, and the result must reach at least 300 members; say so
-  in the confirmation. `create_creative` builds an ad from an existing post
+  in the confirmation. `set_campaign_schedule` takes an exclusive end date:
+  the campaign stops at the start of that day, so send the day after the last
+  day the user wants it to run. `create_creative` builds an ad from an existing post
   and creates it as a draft by default; `intended_status` ACTIVE starts
   spend at once, so keep the default unless the user asks. Build their
   params only from the schema `list_actions` returns, and confirm first.
@@ -78,7 +83,17 @@ below as guidance:
   `set_campaign_audiences` (needs `campaign_id`) sets the audiences a campaign
   includes and excludes (`include_audience_ids`, `exclude_audience_ids`; leave
   one out to keep it, pass `[]` to clear it) and keeps the rest of its
-  targeting; the result gives the ids that restore the previous audiences.
+  targeting; the result gives the ids that restore the previous audiences. LinkedIn
+  refuses a change to the included audiences of a campaign that has them in
+  several AND groups. `set_campaign_targeting` can change that campaign, but
+  it replaces the whole targeting, so first read the campaign's current
+  `targeting_include_*` and `targeting_exclude_*` fields (locations, locales,
+  industries, titles, audiences and the rest) and send every existing facet
+  and exclusion again together with the change. These fields do not show how
+  the facets are split into AND groups, so the rebuilt targeting can be
+  broader or narrower than before: show the user the full include and exclude
+  lists before and after, say this, and offer Campaign Manager as the safer
+  route.
   `delete_audience` permanently deletes a list-upload audience of the account,
   and LinkedIn refuses it while an active campaign uses the audience.
 
@@ -98,7 +113,16 @@ Write workflow — every time:
 3. **Show the user the concrete change and ask them to confirm** — e.g.
    "Pause campaign 'Q3 Leads' (id 123…)?" or "Set daily budget for campaign X to
    €100.00?".
-4. Only after an explicit yes, call `execute_action` and report the result.
+4. Only after an explicit yes, call `execute_action`.
+5. Any action can come back as a preview with a `confirmation_token` instead
+   of running. The `affects_spend` flag in `list_actions` shows which ones
+   can: budget changes, enabling items, creating campaign groups and
+   campaigns, and others such as `enable_creative` and `create_creative`.
+   When a result carries a `confirmation_token`, nothing has changed yet.
+   Show the preview and wait for an explicit yes to it. Then call
+   `execute_action` again with the same connector, action, account and params
+   plus the token. The token is valid for 10 minutes and one call. Report the
+   change as done only from the result of that second call.
 
 If the user says "pause the worst campaign", first do the read + ranking, then
 name the specific campaign and confirm before pausing.

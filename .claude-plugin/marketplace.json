@@ -3,12 +3,12 @@
   "owner": {
     "name": "Windsor.ai"
   },
-  "description": "Windsor.ai for Social Ads: create, change and report on Meta Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads campaigns from Claude.",
+  "description": "Windsor.ai for Social Ads: create, change and report on Meta Ads, TikTok Ads, LinkedIn Ads, Snapchat Ads and Pinterest Ads campaigns from Claude.",
   "plugins": [
     {
       "name": "windsor-social-ads",
       "displayName": "Windsor.ai for Social Ads",
-      "description": "Create, change and report on paid social campaigns in Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads from Claude through Windsor.ai. Create Meta Ads campaigns, ad sets, ads, lead forms and website, lookalike and customer list audiences, TikTok Ads campaigns, ad groups and ads, and LinkedIn Ads company list audiences and ads from existing posts. Set budgets, bids and targeting, and pause or enable campaigns, ad sets and ads. Report on spend, reach, frequency, clicks, CTR, CPM, conversions, CPA and ROAS by campaign, ad set and ad, check budget pacing, compare platforms and find spend that is not converting.",
+      "description": "Create, change and report on paid social campaigns in Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads, Snapchat Ads and Pinterest Ads from Claude through Windsor.ai. Create Meta Ads campaigns, ad sets, ads, lead forms and website, lookalike and customer list audiences, TikTok Ads campaigns, ad groups and ads, and LinkedIn Ads company list audiences and ads from existing posts. Set budgets, bids and targeting, and pause or enable campaigns, ad sets and ads. Report on spend, reach, frequency, clicks, CTR, CPM, conversions, CPA and ROAS by campaign, ad set and ad, check budget pacing, compare platforms and find spend that is not converting.",
       "source": "./"
     }
   ]
