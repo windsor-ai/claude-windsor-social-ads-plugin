@@ -1,11 +1,11 @@
 ---
 name: tiktok-ads
-description: Analyze and manage TikTok Ads through Windsor.ai. Use when the user asks about their TikTok Ads performance — pulling live campaign, ad group, or ad metrics (spend, impressions, clicks, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns — or when they want to pause or enable a campaign, ad group, or ad, change a campaign or ad group budget, create a campaign, ad group or ad from an existing video or TikTok post, rename a campaign, or change an ad group's targeting or bid or an ad's text, call to action, landing page or creative. Do not use for TikTok organic (not served here; point the user to the Windsor.ai for Social Media plugin), or other ad platforms (Meta/Facebook, Google, LinkedIn, Microsoft Ads, Amazon Ads, ChatGPT Ads).
+description: Analyze and manage TikTok Ads through Windsor.ai. Use when the user asks about their TikTok Ads performance — pulling campaign, ad group, or ad metrics (spend, impressions, clicks, conversions, CPA, ROAS), comparing date ranges, or finding top or underperforming campaigns — or when they want to pause or enable a campaign, ad group, or ad, change a campaign or ad group budget, create a campaign, ad group or ad from an existing video or TikTok post, rename a campaign, or change an ad group's targeting or bid or an ad's text, call to action, landing page or creative. Do not use for TikTok organic (not served here; point the user to the Windsor.ai for Social Media plugin), or other ad platforms (Meta/Facebook, Google, LinkedIn, Microsoft Ads, Amazon Ads, ChatGPT Ads).
 ---
 
 # TikTok Ads via Windsor.ai
 
-Windsor.ai exposes live TikTok Ads data (read) and campaign, ad group and ad
+Windsor.ai exposes TikTok Ads data (read) and campaign, ad group and ad
 management actions (write) through MCP tools. The connector id is `tiktok`.
 Pass `tiktok` as the connector on every tool call; the Windsor.ai server
 serves several ad platforms, so it is never implied.
@@ -70,8 +70,9 @@ TikTok Ads exposes its write actions via `list_actions` /
 schemas — treat the summary below as guidance, not gospel. They cover:
 
 - **Status:** `pause_campaign` / `enable_campaign`, `pause_ad_group` /
-  `enable_ad_group`, `pause_ad` / `enable_ad` — each reversible via its
-  counterpart.
+  `enable_ad_group`, `pause_ad` / `enable_ad`. Each is reversible via its
+  counterpart, except for Upgraded Smart+ ads: they cannot be paused or
+  enabled through the API, so send the user to TikTok Ads Manager for those.
 - **Budget:** `set_campaign_budget` (needs `campaign_id` and `amount`) and
   `set_ad_group_budget` (needs `ad_group_id` and `amount`). There is no
   ad-level budget action.
@@ -88,7 +89,9 @@ schemas — treat the summary below as guidance, not gospel. They cover:
 - **Edit:** `update_campaign` renames a campaign; `update_ad_group` changes the
   name, `location_ids`, `age_groups`, `languages`, gender or bid
   (`bid_price` for CPC/CPM, `conversion_bid_price` for OCPM); `update_ad`
-  changes the name, text, call to action, landing page or creative.
+  changes the name, text, call to action, landing page or creative. Upgraded
+  Smart+ ads cannot be changed with `update_ad`; send the user to TikTok Ads
+  Manager for those.
 
 Create and edit rules:
 
@@ -132,10 +135,15 @@ Budget mechanics:
   daily budget, are updated through TikTok's Smart+ endpoints by the same
   `set_campaign_budget` and `set_ad_group_budget` actions, and a Smart+ ad
   group budget change takes effect immediately.
-- Budget, bid and targeting changes, and changes that turn spend on (enabling
-  a campaign, ad group or ad), can come back first as a preview with a
-  `confirmation_token`. Show the preview, and only after the user approves it
-  call `execute_action` again with that token.
+- Any action can come back as a preview with a `confirmation_token` instead
+  of running. The `affects_spend` flag in `list_actions` shows which ones can:
+  budget changes, enabling a campaign, ad group or ad, and others such as
+  `update_ad_group` (targeting and bids). When a result carries a
+  `confirmation_token`, nothing has changed yet. Show the preview and wait for
+  an explicit yes to it. Then call `execute_action` again with the same
+  connector, action, account and params plus the token. The token is valid
+  for 10 minutes and one call. Report the change as done only from the result
+  of that second call.
 
 Write workflow — every time:
 
